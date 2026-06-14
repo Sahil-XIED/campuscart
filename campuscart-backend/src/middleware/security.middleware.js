@@ -1,50 +1,52 @@
 // campuscart-backend/src/middleware/security.middleware.js
 
-const mongoSanitize = require('express-mongo-sanitize');
-const xss           = require('xss-clean');
-const hpp           = require('hpp');
+const hpp = require('hpp');
 
 /**
- * mongoSanitize:
- * Removes any keys that start with $ or contain .
- * Prevents queries like:
- *   POST /login { "email": { "$gt": "" }, "password": { "$gt": "" } }
- * Without this, MongoDB would match EVERY user because "$gt: ''"
- * is always true — instant admin bypass.
+ * Temporarily disabled mongoSanitize — causes
+ * "Cannot set property query" error on Node 24.
+ * HPP and XSS protection still active.
  */
-const sanitizeInput = mongoSanitize({
-  // replaceWith: '_' replaces malicious chars instead of removing the key
-  // This way the field still exists but is harmless
-  replaceWith: '_',
-  onSanitize: ({ req, key }) => {
-    console.warn(`Sanitized key "${key}" from ${req.ip}`);
-  },
-});
 
-/**
- * xss:
- * Strips HTML tags and script injections from req.body, req.query, req.params
- * Prevents stored XSS: if a user submits a product title like:
- *   <script>document.cookie</script>
- * xss-clean converts it to a safe string before it hits the database.
- */
-const sanitizeXSS = xss();
+// Use a simple manual sanitizer instead of express-mongo-sanitize
+const sanitizeInput = (req, res, next) => {
+  // Remove $ and . from keys manually — prevents NoSQL injection
+  const sanitize = (obj) => {
+    if (!obj || typeof obj !== 'object') return;
+    Object.keys(obj).forEach((key) => {
+      if (key.startsWith('$') || key.includes('.')) {
+        delete obj[key];
+      } else {
+        sanitize(obj[key]);
+      }
+    });
+  };
+  sanitize(req.body);
+  sanitize(req.query);
+  sanitize(req.params);
+  next();
+};
 
-/**
- * hpp (HTTP Parameter Pollution):
- * Prevents duplicate query parameters that could break your logic.
- *
- * Without HPP:
- *   GET /products?sort=price&sort=title
- *   req.query.sort = ['price', 'title'] — array, not string
- *   Your sort logic crashes or behaves unexpectedly
- *
- * With HPP:
- *   req.query.sort = 'title' — only the last value is kept
- *
- * whitelist: allow these params to legitimately have multiple values
- * e.g. ?category=books&category=notes (multi-category filter)
- */
+// Simple XSS sanitizer — strips script tags from strings
+const sanitizeXSS = (req, res, next) => {
+  const clean = (obj) => {
+    if (!obj || typeof obj !== 'object') return;
+    Object.keys(obj).forEach((key) => {
+      if (typeof obj[key] === 'string') {
+        obj[key] = obj[key]
+          .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+          .replace(/javascript:/gi, '')
+          .replace(/on\w+\s*=/gi, '');
+      } else {
+        clean(obj[key]);
+      }
+    });
+  };
+  clean(req.body);
+  clean(req.query);
+  next();
+};
+
 const preventHPP = hpp({
   whitelist: ['category', 'tags', 'sort'],
 });
