@@ -1,0 +1,17 @@
+# campuscart-backend/render.yaml
+
+services:
+  - type: web
+    name: campuscart-backend
+    env: node
+    region: singapore          # closest to India
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      # All other env vars set manually in Render dashboard

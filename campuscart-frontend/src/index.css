@@ -1,0 +1,107 @@
+/* campuscart-frontend/src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-gray-50 text-gray-900; }
+  ::selection { @apply bg-primary-100 text-primary-900; }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-primary-600 text-white font-medium text-sm
+           px-5 py-2.5 rounded-xl
+           hover:bg-primary-700 active:scale-[.98]
+           transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-white text-gray-700 font-medium text-sm
+           px-5 py-2.5 rounded-xl
+           border border-gray-200
+           hover:bg-gray-50 active:scale-[.98]
+           transition-all duration-150;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           bg-transparent text-gray-600 font-medium text-sm
+           px-4 py-2 rounded-xl
+           hover:bg-gray-100 active:scale-[.98]
+           transition-all duration-150;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           bg-transparent text-primary-600 font-medium text-sm
+           px-5 py-2.5 rounded-xl
+           border-2 border-primary-600
+           hover:bg-primary-50 active:scale-[.98]
+           transition-all duration-150;
+  }
+
+  /* Inputs */
+  .input-field {
+    @apply w-full px-3.5 py-2.5 rounded-xl text-sm
+           border border-gray-200 bg-white
+           placeholder-gray-400 text-gray-900
+           focus:outline-none focus:ring-2 focus:ring-primary-500/20
+           focus:border-primary-400
+           transition-all duration-150;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl border border-gray-100;
+  }
+  .card-hover {
+    @apply card transition-all duration-200
+           hover:shadow-card-md hover:-translate-y-0.5;
+  }
+  .card-interactive {
+    @apply card-hover cursor-pointer active:scale-[.99];
+  }
+
+  /* Product card */
+  .product-card {
+    @apply card-interactive overflow-hidden ;
+  }
+
+  /* Skeleton */
+  .skeleton {
+    @apply bg-gray-100 rounded-xl animate-pulse;
+  }
+
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply text-sm text-gray-600 hover:text-gray-900
+           transition-colors duration-150 font-medium;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5
+           rounded-md text-xs font-medium;
+  }
+
+  /* Pill */
+  .pill {
+    @apply inline-flex items-center px-3 py-1
+           rounded-full text-xs font-medium;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-gray-300 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-gray-400; }

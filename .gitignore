@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment files
+.env
+*/.env
+campuscart-backend/.env
+campuscart-frontend/.env
+campuscart-frontend/.env.local
+campuscart-frontend/.env.production
+
+# Build output
+dist/
+build/
+*/dist/
+*/build/
+
+# Test coverage — never commit this
+coverage/
+*/coverage/
+campuscart-backend/coverage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Vercel
+.vercel
