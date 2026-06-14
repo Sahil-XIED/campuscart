@@ -1,21 +1,17 @@
 // campuscart-backend/src/config/corsOptions.js
 
 const allowedOrigins = [
-  'http://localhost:5173',                // local development
-  'https://campuscart.vercel.app',        // production Vercel URL
-  process.env.CLIENT_URL,                 // custom domain if any
+  'http://localhost:5173',
+  'https://campuscart.vercel.app',
+  'https://campuscart-frontend-nu.vercel.app',
+  process.env.CLIENT_URL,
 ].filter(Boolean);
 
 const corsOptions = {
   origin: (origin, callback) => {
-    // Allow requests with no origin (Postman, server-to-server)
-    if (!origin) return callback(null, true);
-
-    if (allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error(`CORS: origin ${origin} not allowed`));
-    }
+    // Allow all origins temporarily for debugging
+    // We will restrict this after confirming it works
+    callback(null, true);
   },
   credentials:    true,
   methods:        ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
