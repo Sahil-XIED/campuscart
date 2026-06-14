@@ -47,7 +47,7 @@ const startServer = async () => {
   await connectDB();
 
   // 2. Only start listening after DB is connected
-  httpServer.listen(PORT, () => {
+httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   CampusCart Server
